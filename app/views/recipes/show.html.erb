@@ -1,0 +1,55 @@
+<div class="bg-gray-50 py-12">
+  <div class="container mx-auto px-4">
+    <div class="mb-6">
+      <%# This is the fix. Use the @search_params hash from the controller. %>
+      <%= link_to '← Back to Search Results', search_path(@search_params), class: "inline-flex items-center gap-2 text-blue-600 hover:underline font-semibold" %>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+      <div class="md:col-span-2">
+        <div class="bg-white rounded-lg shadow-xl p-6 md:p-8">
+          <p class="text-sm font-semibold text-gray-500 uppercase tracking-wider"><%= @recipe.category.humanize %></p>
+          <h1 class="text-4xl font-extrabold text-gray-900 mt-1 mb-2"><%= @recipe.title %></h1>
+          <% if @recipe.author.present? %><p class="text-md text-gray-600 mb-6">by <%= @recipe.author %></p><% end %>
+
+          <div class="flex flex-wrap gap-4 border-t border-b border-gray-200 py-4 mb-8">
+            <div class="text-left"><div class="text-sm text-gray-500">Rating</div><div class="font-bold text-xl text-gray-800"><%= @recipe.ratings.round(1) %> / 5</div></div>
+            <div class="text-left"><div class="text-sm text-gray-500">Prep Time</div><div class="font-bold text-xl text-gray-800"><%= @recipe.prep_time %> min</div></div>
+            <div class="text-left"><div class="text-sm text-gray-500">Cook Time</div><div class="font-bold text-xl text-gray-800"><%= @recipe.cook_time %> min</div></div>
+          </div>
+
+          <h2 class="text-2xl font-bold mb-4">Ingredients</h2>
+
+          <% if @have_ingredients.any? %>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">What You Have (✓)</h3>
+            <ul class="space-y-2 mb-6">
+              <% @have_ingredients.each do |ri| %>
+                <li class="p-2 bg-green-50 text-green-800 rounded-md"><%= ri.description %></li>
+              <% end %>
+            </ul>
+          <% end %>
+
+          <% if @missing_ingredients.any? %>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">What You Need (✗)</h3>
+            <ul class="space-y-2">
+              <% @missing_ingredients.each do |ri| %>
+                <li class="p-2 bg-red-50 text-red-800 rounded-md"><%= ri.description %></li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="md:col-span-1">
+        <div class="md:sticky md:top-8">
+          <%= image_tag(
+                @recipe.display_photo,
+                alt: @recipe.title,
+                class: "w-full h-auto rounded-lg shadow-lg object-cover",
+                loading: "lazy"
+              ) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

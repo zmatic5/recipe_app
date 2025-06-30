@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipe Finder</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <!-- ADD THIS META TAG TO FIX THE BACK BUTTON ISSUE -->
+  <meta name="turbo-cache-control" content="no-cache">
+
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+  <%= stylesheet_link_tag "https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css", rel: "stylesheet" %>
+</head>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("img").forEach(img => {
+            img.onerror = () => {
+                if (!img.dataset.fallback) {
+                    img.dataset.fallback = true;
+                    img.src = "https://www.allrecipes.com/img/misc/og-default.png";
+                }
+            };
+        });
+    });
+</script>
+
+<body>
+<div class="container mx-auto px-4 py-8">
+  <%= yield %>
+</div>
+</body>
+</html>

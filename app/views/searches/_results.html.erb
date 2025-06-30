@@ -1,0 +1,56 @@
+<% if @scored_recipes.present? %>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <% @scored_recipes.each do |sr| %>
+      <% search_params = {
+        query: params[:query],
+        exclude: params[:exclude],
+        category: params[:category],
+        page: params[:page]
+      } %>
+
+      <div class="bg-white border border-gray-200 rounded-lg shadow-md overflow-hidden flex flex-col transform hover:-translate-y-1 transition-transform duration-300">
+        <%= link_to recipe_path(sr[:recipe], search_params) do %>
+          <%= image_tag(
+                sr[:recipe].display_photo,
+                alt: sr[:recipe].title,
+                class: "block h-48 w-full object-cover",
+                loading: "lazy"
+              ) %>
+        <% end %>
+        <div class="p-4 flex flex-col flex-grow">
+          <p class="text-sm text-gray-500 mb-1"><%= sr[:recipe].category.humanize %></p>
+          <h2 class="text-xl font-bold mb-3 flex-grow">
+            <%= link_to sr[:recipe].title, recipe_path(sr[:recipe], search_params), class: "text-blue-700 hover:underline" %>
+          </h2>
+          <div class="flex justify-between items-center text-sm text-gray-700 border-t pt-3 mb-4">
+            <span class="flex items-center gap-1"><%= sr[:recipe].ratings.round(1) %></span>
+            <span class="flex items-center gap-1"><%= (sr[:recipe].prep_time || 0) + (sr[:recipe].cook_time || 0) %> min</span>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+  <div class="mt-12">
+    <%= paginate @scored_recipes %>
+  </div>
+<% elsif @pre_search_recipes.present? %>
+  <div class="bg-white p-6 rounded-lg shadow-sm">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">Not sure where to start? Check out our highest-rated recipes!</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @pre_search_recipes.each do |recipe| %>
+        <div class="border rounded-lg p-4 transition-shadow hover:shadow-md">
+          <h4 class="font-bold text-blue-700 hover:underline"><%= link_to recipe.title, recipe_path(recipe) %></h4>
+          <p class="text-sm text-gray-600"><%= recipe.ratings.round(1) %> | <%= recipe.category.humanize %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% elsif params[:query].present? %>
+  <div class="text-center py-12 px-6 bg-white rounded-lg shadow-sm">
+    <h3 class="text-lg font-semibold text-gray-800">No recipes found matching your criteria.</h3>
+    <p class="text-gray-600 mt-2">Searched for: <%= (@final_query_terms || @query_terms).join(', ') %></p>
+    <% if (@final_exclude_terms || @exclude_terms).any? %>
+      <p class="text-gray-600 mt-1">Excluding: <%= (@final_exclude_terms || @exclude_terms).join(', ') %></p>
+    <% end %>
+  </div>
+<% end %>
