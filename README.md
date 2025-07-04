@@ -46,7 +46,7 @@ The user selects the "Banana Bread" category.
 The search results only contain recipes from the "Banana Bread" category.
 The results are still ranked based on the best match for the included ingredients.
 
-### Technical overview
+## Technical overview
 
 #### Data processing
 The application's knowledge base is built by the IngredientProcessor class, which runs as a Rake task to seed the database from a raw recipes.json file. This is a multi-stage pipeline:
