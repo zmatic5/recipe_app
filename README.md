@@ -70,11 +70,11 @@ The application's knowledge base is built by the IngredientProcessor class, whic
 #### Recipe search algorithm
 The user-facing search is handled by RecipeFinderService, which is optimized for both relevance and performance. The search is executed in a couple of steps:
 
-1. Guided Selection & Canonical Lookup. There we have two main features:
+1. Guided selection & Canonical lookup. There we have two main features:
    - Autocomplete - This serves as the first line of defense, guiding users to select valid, existing ingredients and preventing most typos.
    - Fuzzy matching - It uses a powerful raw SQL query leveraging PostgreSQL's pg_trgm extension for fuzzy string matching
 
-2. Conflict Resolution & Hierarchy Expansion
+2. Conflict resolution & hierarchy expansion
    - It uses closure_tree methods to expand single ingredients into entire families (e.g., excluding "cheese" also excludes "cheddar")
    - It uses set theory (include_ids - exclude_ids) to resolve conflicts, ensuring the final list of ingredient IDs to search for is logical and correct.
 
