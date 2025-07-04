@@ -1,8 +1,9 @@
 class IngredientMatcher
-  SIMILARITY_THRESHOLD = 0.3
+  DEFAULT_SIMILARITY_THRESHOLD = 0.3
 
-  def initialize(terms)
+  def initialize(terms, threshold: DEFAULT_SIMILARITY_THRESHOLD)
     @terms = Array(terms).map(&:strip).reject(&:blank?).uniq
+    @threshold = threshold
   end
 
   def call
@@ -33,6 +34,6 @@ class IngredientMatcher
       WHERE rn = 1
     SQL
 
-    Ingredient.find_by_sql([ sql, { terms: @terms, threshold: SIMILARITY_THRESHOLD } ])
+    Ingredient.find_by_sql([ sql, { terms: @terms, threshold: @threshold } ])
   end
 end
