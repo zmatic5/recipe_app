@@ -10,7 +10,7 @@ This task implements software that helps users find the most relevant recipes th
 - Intelligent ranking: Results are sorted to prioritize recipes that require the fewest additional ingredients.
 - Ingredient exclusion: Filter out recipes containing ingredients you dislike or are allergic to.
 - Category filtering: Narrow your search to specific meal types like "Banana Bread", "Chili" or "Desserts".
-- Smart autocomplete: An intuitive ingredient search box that helps users quickly and accurately build their pantry list, preventing conflicting entries (e.g., adding both "Fruit" and its child "Apple").
+- Smart autocomplete: An intuitive ingredient search box that helps users quickly and accurately build their pantry list, preventing conflicting entries.
 
 ## User stories
 Here are a few user stories that illustrate the primary goals of the application.
@@ -52,7 +52,7 @@ The results are still ranked based on the best match for the included ingredient
 The application's knowledge base is built by the IngredientProcessor class, which runs as a Rake task to seed the database from a raw recipes.json file. This is a multi-stage pipeline:
 
 1. Parsing & Cleaning: 
-   - Raw ingredient strings like "2 1/4 cups all-purpose flour, sifted" are parsed using the Ingreedy gem to extract quantity, unit, and the core ingredient name.
+   - Raw ingredient strings like "2 1/4 cups all-purpose flour, sifted" are parsed using the Ingreedy gem to extract quantity, unit, and the core ingredient name. Ingreedy was chosen because if it's high precision rate, and because it separates the quantity in a hash which can be used in future upgrades of the application.
    - Text is lowercased and special characters are removed.
    - Configurable "stop words" (e.g., "fresh", "chopped") are stripped out via config/ingredients/stop_words.yml.
    - Words are singularized to create a canonical name (e.g., "onions" becomes "onion").
@@ -60,7 +60,7 @@ The application's knowledge base is built by the IngredientProcessor class, whic
 
 2. Building the Ingredient Hierarchy. This hierarchy is built in two ways:
    - A predefined hierarchy is loaded from known_parents.yml to establish clear, top-down relationships.
-   - The processor then infers additional relationships by finding ingredients whose names are contained within others (e.g., "chicken breast" is correctly identified as a child of "chicken").
+   - The processor then infers additional relationships by finding ingredients whose names are contained within others (e.g., "chicken breast" is correctly identified as a child of "chicken"). This setup was built so you can include/exclude whole trees of ingredients. For example, we don't expect user to known which type of cheese he has - he will simply input "cheese".
    - This hierarchy is managed using the closure_tree gem, which allows for efficient querying of all descendants or ancestors of a given ingredient.
 
 3. Seeding the Database: 
