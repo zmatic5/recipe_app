@@ -52,7 +52,7 @@ The results are still ranked based on the best match for the included ingredient
 The application's knowledge base is built by the IngredientProcessor class, which runs as a Rake task to seed the database from a raw recipes.json file. This is a multi-stage pipeline:
 
 1. Parsing & Cleaning: 
-   - Raw ingredient strings like "2 1/4 cups all-purpose flour, sifted" are parsed using the Ingreedy gem to extract quantity, unit, and the core ingredient name. Ingreedy was chosen because if it's high precision rate, and because it separates the quantity in a hash which can be used in future upgrades of the application.
+   - Raw ingredient strings like "2 1/4 cups all-purpose flour, sifted" are parsed using the Ingreedy gem to extract quantity, unit, and the core ingredient name. Ingreedy was chosen because of it's high precision rate, and because it separates the quantity in a hash which can be used in future upgrades of the application.
    - Text is lowercased and special characters are removed.
    - Configurable "stop words" (e.g., "fresh", "chopped") are stripped out via config/ingredients/stop_words.yml.
    - Words are singularized to create a canonical name (e.g., "onions" becomes "onion").
