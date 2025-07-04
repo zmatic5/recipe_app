@@ -1,4 +1,3 @@
-# app/services/ingredient_matcher.rb
 class IngredientMatcher
   SIMILARITY_THRESHOLD = 0.3
 

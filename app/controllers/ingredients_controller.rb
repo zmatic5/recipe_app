@@ -1,4 +1,3 @@
-# app/controllers/ingredients_controller.rb
 class IngredientsController < ApplicationController
   def autocomplete
     query = params[:q].to_s.strip.downcase
