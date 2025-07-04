@@ -1,8 +1,7 @@
 <div class="bg-gray-50 py-12">
   <div class="container mx-auto px-4">
     <div class="mb-6">
-      <%# This is the fix. Use the @search_params hash from the controller. %>
-      <%= link_to '← Back to Search Results', search_path(@search_params), class: "inline-flex items-center gap-2 text-blue-600 hover:underline font-semibold" %>
+      <%= link_to '← Back to search results', search_path(@search_params), class: "inline-flex items-center gap-2 text-blue-600 hover:underline font-semibold" %>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
@@ -21,7 +20,7 @@
           <h2 class="text-2xl font-bold mb-4">Ingredients</h2>
 
           <% if @have_ingredients.any? %>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">What You Have (✓)</h3>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">What you have (✓)</h3>
             <ul class="space-y-2 mb-6">
               <% @have_ingredients.each do |ri| %>
                 <li class="p-2 bg-green-50 text-green-800 rounded-md"><%= ri.description %></li>
@@ -30,7 +29,7 @@
           <% end %>
 
           <% if @missing_ingredients.any? %>
-            <h3 class="text-lg font-semibold text-gray-800 mb-2">What You Need (✗)</h3>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">What you need (✗)</h3>
             <ul class="space-y-2">
               <% @missing_ingredients.each do |ri| %>
                 <li class="p-2 bg-red-50 text-red-800 rounded-md"><%= ri.description %></li>
