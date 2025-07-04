@@ -62,7 +62,7 @@ class RecipeFinderService
     available_ingredient_ids = search_query.pantry_ids.to_set
 
     recipes.map do |recipe|
-      recipe_ingredients_map = recipe.recipe_ingredients.map { |ri| [ri.ingredient_id, ri.ingredient.name] }.to_h
+      recipe_ingredients_map = recipe.recipe_ingredients.map { |ri| [ ri.ingredient_id, ri.ingredient.name ] }.to_h
       recipe_ingredient_ids = recipe_ingredients_map.keys.to_set
 
       matched_ids = recipe_ingredient_ids & available_ingredient_ids
@@ -81,7 +81,7 @@ class RecipeFinderService
 
   def sort_by_least_missing(scored_recipes)
     scored_recipes.sort_by do |sr|
-      [sr[:missing_count], -sr[:match_count], -sr[:recipe].ratings.to_f]
+      [ sr[:missing_count], -sr[:match_count], -sr[:recipe].ratings.to_f ]
     end
   end
 end
