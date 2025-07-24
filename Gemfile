@@ -82,6 +82,6 @@ gem "engtagger", "~> 0.4.2"
 
 gem "kaminari", "~> 1.2"
 
-gem "closure_tree", "~> 8.0"
+gem "closure_tree", "~> 9.1"
 
 gem "rubocop", "~> 1.77"
