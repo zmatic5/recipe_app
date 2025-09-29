@@ -76,7 +76,7 @@ gem "csv", "~> 3.3"
 
 gem "ingreedy", "~> 0.1.0"
 
-gem "faraday", "~> 2.13"
+gem "faraday", "~> 2.14"
 
 gem "engtagger", "~> 0.4.2"
 
