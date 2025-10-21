@@ -84,4 +84,4 @@ gem "kaminari", "~> 1.2"
 
 gem "closure_tree", "~> 8.0"
 
-gem "rubocop", "~> 1.77"
+gem "rubocop", "~> 1.81"
